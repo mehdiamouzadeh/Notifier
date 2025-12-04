@@ -1,12 +1,34 @@
-﻿using PayamakCore;
+﻿using Microsoft.EntityFrameworkCore;
+using Notifier.Features.Sms.Providers;
+using PayamakCore;
 
 namespace Notifier.Features.Sms;
 
 public static class ApplicationExtentions
 {
+    public const string ConnectionStringHost = "MongoDbSettings:Host";
+    public const string ConnectionStringDatabaseName = "MongoDbSettings:DatabaseName";
+
     public static void AddSmsFeature(this WebApplicationBuilder builder)
     {
-        builder.Services.AddPayamakService();
+        var settings = builder.Configuration.Get<SmsOptions>();
+        builder.Services.AddDbContext<SmsDbContext>(configure =>
+        {
+            var hostName = builder.Configuration[ConnectionStringHost];
+            if (hostName is null)
+                throw new ArgumentNullException(nameof(hostName));
+            var databaseName = builder.Configuration[ConnectionStringDatabaseName];
+            if (databaseName is null)
+                throw new ArgumentNullException(nameof(databaseName));
+            
+            configure.UseMongoDB(hostName,databaseName);
+        });
 
+        builder.Services.AddScoped<SmsService>();
+        builder.Services.AddScoped<ISmsProvider, KavehnegarSmsProvider>();
+        builder.Services.AddScoped<ISmsProvider, FaraPayamakSmsProvider>();
+        builder.Services.Configure<SmsOptions>(builder.Configuration.GetSection(SmsOptions.SectionName));
+        builder.Services.AddPayamakService();
+        builder.Services.AddHostedService<SmsInquiryHostedService>();
     }
 }
