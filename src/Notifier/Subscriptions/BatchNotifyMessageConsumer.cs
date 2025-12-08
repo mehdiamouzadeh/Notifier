@@ -9,9 +9,10 @@ namespace Notifier.Subscriptions
 
             foreach (var notify in context.Message.Notifies)
             {
-                if(notify.Channel == NotifyChannel.Email)
+                if(notify.Channel == NotifyChannel.SMS)
                 {
-
+                    // get user data
+                    //use sms servic for sending message 
                 }else if(notify.Channel == NotifyChannel.Telegram)
                 {
                     // telegramService

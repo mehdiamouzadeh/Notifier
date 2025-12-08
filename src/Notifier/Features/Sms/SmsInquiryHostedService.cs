@@ -9,15 +9,15 @@ public class SmsInquiryHostedService : IHostedService
 {
     private readonly ILogger<SmsInquiryHostedService> _logger;
     private readonly SmsService _smsService;
-    private readonly IOptions<SmsOptions> _options; 
-    private readonly SmsDbContext _smsDbContext;
+    private readonly IOptions<EmailOptions> _options; 
+    private readonly EmailDbContext _smsDbContext;
 
-    public SmsInquiryHostedService(IServiceScopeFactory serviceScopeFactory, ILogger<SmsInquiryHostedService> logger, IOptions<SmsOptions> options)
+    public SmsInquiryHostedService(IServiceScopeFactory serviceScopeFactory, ILogger<SmsInquiryHostedService> logger, IOptions<EmailOptions> options)
     {
         _logger = logger;
         _options = options;
         var scoped = serviceScopeFactory.CreateScope();
-        _smsDbContext = scoped.ServiceProvider.GetRequiredService<SmsDbContext>();
+        _smsDbContext = scoped.ServiceProvider.GetRequiredService<EmailDbContext>();
         _smsService = scoped.ServiceProvider.GetRequiredService<SmsService>();
     }
     public async Task StartAsync(CancellationToken cancellationToken)

@@ -7,6 +7,8 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<PackageReference Include="FluentEmail.Core" Version="3.0.2" />
+		<PackageReference Include="FluentEmail.Smtp" Version="3.0.2" />
 		<PackageReference Include="KavenegarDotNetCore" Version="1.0.7" />
 		<PackageReference Include="MassTransit" Version="8.2.3" />
 		<PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />

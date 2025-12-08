@@ -3,10 +3,10 @@ using PayamakCore.Interface;
 
 namespace Notifier.Features.Sms;
 
-public class SmsService(IEnumerable<ISmsProvider> smsProvider,SmsDbContext smsDbContext)
+public class SmsService(IEnumerable<ISmsProvider> smsProvider,EmailDbContext smsDbContext)
 {
     private readonly IEnumerable<ISmsProvider> _smsProvider = smsProvider;
-    private readonly SmsDbContext _smsDbContext = smsDbContext;
+    private readonly EmailDbContext _smsDbContext = smsDbContext;
 
     public async Task<bool> Send(string mobile,string message)
     {
@@ -56,8 +56,7 @@ public class SmsService(IEnumerable<ISmsProvider> smsProvider,SmsDbContext smsDb
         var provider = _smsProvider.FirstOrDefault(x => x.Name == trace.ProviderName);
         if (provider is null)
             throw new InvalidProviderOnInquiryException();
+        return await provider.Inquiry(trace.InquiryId);
 
-
-        return SmsTraceStatus.Inquiry;
     }
 }

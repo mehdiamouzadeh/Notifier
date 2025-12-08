@@ -4,9 +4,9 @@ using Notifier.Features.Sms.Models;
 
 namespace Notifier.Features.Sms;
 
-public class SmsDbContext : DbContext
+public class EmailDbContext : DbContext
 {
-    public SmsDbContext(DbContextOptions<SmsDbContext> dbContextOptions) : base(dbContextOptions)
+    public EmailDbContext(DbContextOptions<EmailDbContext> dbContextOptions) : base(dbContextOptions)
     {
 
     }

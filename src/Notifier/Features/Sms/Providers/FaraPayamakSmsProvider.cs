@@ -6,7 +6,7 @@ using PayamakCore.Interface;
 
 namespace Notifier.Features.Sms.Providers
 {
-    public class FaraPayamakSmsProvider(IOptions<SmsOptions> smsOptions,
+    public class FaraPayamakSmsProvider(IOptions<EmailOptions> smsOptions,
         ILogger<FaraPayamakSmsProvider> logger
         ,IPayamakServices payamakServices) : ISmsProvider
     {
@@ -16,9 +16,34 @@ namespace Notifier.Features.Sms.Providers
 
         public string Name => "FaraPayamak";
 
-        public Task<SmsTraceStatus> Inquiry(string InquiryId)
+        public async Task<SmsTraceStatus> Inquiry(string InquiryId)
         {
-            throw new NotImplementedException();
+            try
+            {
+                var result = await _payamakServices.GetMessageStatus(new DeliverRequestDto
+                {
+                    RecId = Convert.ToInt64(InquiryId),
+                    username = _options.UserName,
+                    password = _options.Password,
+                });
+                //var result = new ResultDto()
+                //{
+                //    RetStatus = 1,
+                //    Value = "435664",
+                //    StrRetStatus = "OK"
+                //};
+                if (result.Value == "0" || result.Value == "2")
+                    return SmsTraceStatus.Inquiry;
+                if (result.Value == "300")
+                    return SmsTraceStatus.Success;
+
+                return SmsTraceStatus.Failed;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "FaraPayamak exception on sending sms.");
+                return SmsTraceStatus.Inquiry;
+            }
         }
 
         public async Task<ProviderServiceResult> Send(string mobile, string message)

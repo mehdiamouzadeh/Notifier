@@ -1,6 +1,6 @@
 ﻿namespace Notifier.Features.Sms;
 
-public class SmsOptions
+public class EmailOptions
 {
     public const string SectionName = "Features:Sms";
     public int InquiryPeriodSeconds { get; set; }
