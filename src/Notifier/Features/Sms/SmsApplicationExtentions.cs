@@ -29,6 +29,6 @@ public static class SmsApplicationExtentions
         builder.Services.AddScoped<ISmsProvider, FaraPayamakSmsProvider>();
         builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection(EmailOptions.SectionName));
         builder.Services.AddPayamakService();
-        builder.Services.AddHostedService<SmsInquiryHostedService>();
+        //builder.Services.AddHostedService<SmsInquiryHostedService>();
     }
 }

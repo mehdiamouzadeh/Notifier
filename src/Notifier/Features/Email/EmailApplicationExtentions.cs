@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Notifier.Features.Sms.Providers;
 
@@ -31,5 +32,20 @@ public static class EmailApplicationExtentions
         var mailServerPassword = builder.Configuration[$"{EmailOptions.SectionName}:Password"];
         builder.Services.AddFluentEmail(defaultSender)
         .AddSmtpSender(mailServerHost, mailServerHostPort,mailServerUsername,mailServerPassword);
+    }
+
+    public static void UseEmailFeatue(this IEndpointRouteBuilder app)
+    {
+        var group = app.MapGroup("/email");
+        group.MapPost("/email", async (EmailService email) =>
+        {
+            await email.SendAsync("amoozade.mehi78@gmail.com", "TestEmailsubject", "test body");
+        });
+        group.MapGet(pattern: "/email/tracking/{track_id}",
+            async ([FromRoute(Name = "track_id")] string trackId,
+                   EmailService smsService) =>
+            {
+                await smsService.OpenedAsync(trackId);
+            });
     }
 }
